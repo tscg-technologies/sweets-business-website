@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8eb">
+  <meta name="description" content="Explore beautifully presented Indian sweets and thoughtful gift collections at Sweets.">
+  <title>Sweets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Celebrate Every Moment With Something Sweet! <span aria-hidden="true">✦</span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Sweets home"><span class="brand-mark" aria-hidden="true">S</span><span>Sweets</span></a>
+    <button class="icon-button mobile-menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span><span></span></button>
+    <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#bestsellers">All Sweets</a>
+      <div class="nav-dropdown">
+        <a href="#categories" class="dropdown-trigger">Traditional Sweets <span aria-hidden="true">⌄</span></a>
+        <div class="dropdown-menu">
+          <a href="#bestsellers" data-category-link="Traditional Sweets">Classic mithai</a>
+          <a href="#bestsellers" data-category-link="Milk Sweets">Milk sweets</a>
+          <a href="#bestsellers" data-category-link="Dry Fruit Sweets">Dry fruit treats</a>
+          <a href="#bestsellers" data-category-link="Bengali Sweets">Bengali favorites</a>
+        </div>
+      </div>
+      <a href="#gifts">Gift Boxes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button search-toggle" id="searchToggle" aria-label="Open product search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+      <button class="icon-button account-button" id="accountButton" aria-label="Demo account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 21c.7-4.1 3.2-6.2 7.5-6.2s6.8 2.1 7.5 6.2"></path></svg></button>
+      <button class="icon-button" id="wishlistShortcut" aria-label="View wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5-8.5 11-8.5 11s-8.5-6-8.5-11a4.5 4.5 0 0 1 8.5-2.1 4.5 4.5 0 0 1 8.5 2.1Z"></path></svg></button>
+      <button class="icon-button cart-shortcut" id="cartToggle" aria-label="Open shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-count" id="cartCount">0</span></button>
+    </div>
+    <form class="header-search" id="headerSearch" role="search">
+      <label class="sr-only" for="searchInput">Search sweets</label>
+      <input id="searchInput" type="search" placeholder="Search our sweet collection…">
+      <button class="button button-small" type="submit">Search</button>
+      <button class="icon-button search-close" type="button" id="searchClose" aria-label="Close search">×</button>
+    </form>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A little joy, wrapped in tradition</p>
+        <h1>Every celebration deserves a <em>little sweetness.</em></h1>
+        <p class="hero-description">Discover delicious traditional sweets and beautifully curated gift boxes, made to make every occasion more memorable.</p>
+        <div class="hero-actions"><a class="button" href="#bestsellers">Explore Sweets <span aria-hidden="true">→</span></a><a class="text-link" href="#gifts">Shop Gift Boxes <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-note"><span class="note-stars" aria-hidden="true">★★★★★</span><span>Made for sharing, chosen with care</span></div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/images/Google_Flow_Images/hero-indian-sweets.webp" alt="Assortment of traditional Indian mithai including kaju katli, motichoor laddus, gulab jamun, and pistachio barfi on brass and ceramic platters">
+      </div>
+      <div class="hero-bottom-note"><span>Thoughtful little treats</span><span class="ornament" aria-hidden="true">✳</span><span>For the moments that matter</span></div>
+    </section>
+
+    <section class="section section-cream" id="categories">
+      <div class="section-wrap">
+        <div class="section-heading centered"><p class="eyebrow">Find your favorite</p><h2>Explore our sweet <em>collections.</em></h2><p>Something lovely for every craving, gathering, and reason to celebrate.</p></div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="bestsellers">
+      <div class="section-wrap">
+        <div class="section-heading section-heading-row"><div><p class="eyebrow">Loved for a reason</p><h2>Our customer <em>favorites.</em></h2><p>Little classics with a place at every celebration.</p></div><a class="text-link desktop-link" href="#new-arrivals">See new arrivals <span aria-hidden="true">→</span></a></div>
+        <div class="product-toolbar">
+          <div class="filter-chips" id="filterChips" aria-label="Filter products by category"></div>
+          <label class="sort-label" for="sortProducts">Sort <select id="sortProducts"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
+        </div>
+        <p class="demo-pricing-note">All prices shown are illustrative demo pricing.</p>
+        <div class="product-grid" id="bestSellerGrid"></div>
+        <p class="empty-state" id="emptyProducts" hidden>No sweets match that search. Try another favorite.</p>
+      </div>
+    </section>
+
+    <section class="section gift-section" id="gifts">
+      <div class="section-wrap">
+        <div class="section-heading centered"><p class="eyebrow">The art of giving</p><h2>Make every occasion <em>sweeter.</em></h2><p>Beautifully considered boxes that turn a thoughtful gesture into a lasting memory.</p></div>
+        <div class="gift-grid" id="giftGrid"></div>
+      </div>
+    </section>
+
+    <section class="section specialties-section">
+      <div class="section-wrap specialties-layout">
+        <div class="specialty-art">
+          <img src="assets/images/Google_Flow_Images/sweet-specialties.webp" alt="Artisan Indian sweets presentation featuring kaju katli, dry fruit rolls, saffron pedas, and a festive gift box" loading="lazy">
+        </div>
+        <div class="specialties-copy"><p class="eyebrow">A sweeter kind of thoughtful</p><h2>Traditional taste.<br><em>Beautifully presented.</em></h2><p>At Sweets, every collection is an invitation to slow down, share something lovely, and make ordinary moments feel special.</p>
+          <div class="specialty-list"><div><span class="specialty-number">01</span><span><b>Traditional Indian Mithai</b><small>Beloved classics for every sweet tooth.</small></span></div><div><span class="specialty-number">02</span><span><b>Premium Dry Fruit Sweets</b><small>Rich, thoughtful treats for sharing.</small></span></div><div><span class="specialty-number">03</span><span><b>Freshly Prepared Sweet Collections</b><small>Variety to make the table feel abundant.</small></span></div><div><span class="specialty-number">04</span><span><b>Festive Gift Assortments</b><small>Ready to make someone's day.</small></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="festive-banner section-wrap">
+      <div class="festive-copy"><p class="eyebrow">A little something for everyone</p><h2>Share happiness.<br><em>Gift something sweet.</em></h2><p>Discover delightful sweet collections for festivals, family gatherings, and special celebrations.</p><a class="button button-light" href="#gifts">Explore Gift Collections <span aria-hidden="true">→</span></a></div>
+      <div class="festive-art">
+        <img src="assets/images/Google_Flow_Images/festival-sweets-banner.webp" alt="Festive Indian mithai and gift boxes surrounded by warm lights and marigold flowers" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section section-white" id="new-arrivals">
+      <div class="section-wrap">
+        <div class="section-heading section-heading-row"><div><p class="eyebrow">Just arrived</p><h2>Discover our latest <em>collections.</em></h2><p>New reasons to gather around something delicious.</p></div><span class="new-label">FRESH FINDS <span>✦</span></span></div>
+        <div class="product-grid new-product-grid" id="newArrivalGrid"></div>
+      </div>
+    </section>
+
+    <section class="section why-section">
+      <div class="section-wrap"><div class="section-heading centered"><p class="eyebrow">The Sweets difference</p><h2>A little more sweetness <em>in every order.</em></h2></div>
+        <div class="benefit-grid"><article class="benefit-card"><span class="benefit-icon">✿</span><h3>Thoughtfully curated</h3><p>A delightful range of sweet collections to explore and enjoy.</p></article><article class="benefit-card"><span class="benefit-icon">♧</span><h3>Gift-ready details</h3><p>Beautiful presentation makes every box feel like an occasion.</p></article><article class="benefit-card"><span class="benefit-icon">✦</span><h3>Something for everyone</h3><p>Traditional favorites, dry fruit treats, and joyful assortments.</p></article><article class="benefit-card"><span class="benefit-icon">♡</span><h3>Shopping made simple</h3><p>Browse, choose your favorites, and build your demo cart with ease.</p></article></div>
+      </div>
+    </section>
+
+    <section class="section testimonials-section">
+      <div class="section-wrap"><div class="section-heading centered"><p class="eyebrow">Notes from our sweet little world</p><h2>Sweet words from <em>our customers.</em></h2><p>Fictional demo testimonials for this portfolio experience.</p></div>
+        <div class="testimonial-grid"><article class="testimonial-card"><div class="testimonial-stars" aria-label="Five out of five demo stars">★★★★★</div><blockquote>“The gift box made our family get-together feel extra special. Such a lovely touch.”</blockquote><div class="testimonial-person"><span class="avatar">A</span><span><b>Aarohi M.</b><small>Demo customer</small></span></div></article><article class="testimonial-card featured-testimonial"><div class="testimonial-stars" aria-label="Five out of five demo stars">★★★★★</div><blockquote>“A little bit of everything, beautifully put together. Finding a favorite was the best part.”</blockquote><div class="testimonial-person"><span class="avatar">R</span><span><b>Rohan K.</b><small>Demo customer</small></span></div></article><article class="testimonial-card"><div class="testimonial-stars" aria-label="Five out of five demo stars">★★★★★</div><blockquote>“The sweetest way to say thank you. I loved browsing the different collections.”</blockquote><div class="testimonial-person"><span class="avatar">M</span><span><b>Meera S.</b><small>Demo customer</small></span></div></article></div>
+      </div>
+    </section>
+
+    <section class="newsletter-section"><div class="section-wrap newsletter-layout"><div><p class="eyebrow">A little sweetness in your inbox</p><h2>Stay connected with <em>something sweet.</em></h2><p>Get a note when new collections and seasonal inspirations arrive. This is a demo subscription.</p></div><form id="newsletterForm" class="newsletter-form"><label class="sr-only" for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" placeholder="Your email address" required><button class="button" type="submit">Subscribe <span aria-hidden="true">→</span></button><span class="form-message" id="newsletterMessage" aria-live="polite"></span></form></div></section>
+
+    <section class="section faq-section" id="faq-section"><div class="section-wrap faq-layout"><div class="section-heading"><p class="eyebrow">A few helpful answers</p><h2>Frequently asked <em>questions.</em></h2><p>Our demo store is here to make exploring easy.</p><a href="#contact" class="text-link">Still curious? Get in touch →</a></div><div class="faq-list">
+      <details><summary>What types of sweets are available?<span>+</span></summary><p>Explore traditional mithai, milk sweets, dry fruit sweets, Bengali favorites, festival collections, and gift boxes.</p></details>
+      <details><summary>Can I purchase assorted sweet boxes?<span>+</span></summary><p>Yes. The assorted mithai and gift collections are designed to bring a variety of treats together.</p></details>
+      <details><summary>What product weights are available?<span>+</span></summary><p>Many products offer 250g, 500g, and 1kg demo variants. Available sizes are shown on each product card.</p></details>
+      <details><summary>Can I order gift boxes for special occasions?<span>+</span></summary><p>Browse the gift collections for celebration, festive, and thoughtful gifting inspiration.</p></details>
+      <details><summary>How can I add products to my shopping cart?<span>+</span></summary><p>Select a weight where available, then choose Add to Cart. You can update quantities in the cart sidebar.</p></details>
+      <details><summary>How can I contact customer support?<span>+</span></summary><p>For this fictional demo, use hello@sweets.example or the contact form below. No message is sent to a real business.</p></details>
+    </div></div></section>
+
+    <section class="section contact-section" id="contact"><div class="section-wrap contact-layout"><div class="contact-copy"><p class="eyebrow">We’re all ears</p><h2>We'd love to <em>hear from you.</em></h2><p>Questions, a sweet idea, or just saying hello? Send us a note using this demonstration form.</p>
+      <div class="contact-details"><div><span class="contact-icon">⌕</span><span><small>Phone</small><a href="tel:+919999900000">+91 99999 00000</a></span></div><div><span class="contact-icon">✉</span><span><small>Email</small><a href="mailto:hello@sweets.example">hello@sweets.example</a></span></div><div><span class="contact-icon">⌖</span><span><small>Address</small><span>Plot 00, Demo Sweet Avenue,<br>Hyderabad, India.</span></span></div></div>
+      </div>
+      <form class="contact-form" id="contactForm"><div class="demo-form-notice">Demonstration only — your message will not be sent.</div><div class="form-row"><label>Full Name<input name="name" autocomplete="name" required></label><label>Email Address<input name="email" type="email" autocomplete="email" required></label></div><div class="form-row"><label>Phone Number<input name="phone" type="tel" autocomplete="tel"></label><label>Subject<input name="subject" required></label></div><label>Message<textarea name="message" rows="4" required></textarea></label><button class="button" type="submit">Send a demo message <span aria-hidden="true">→</span></button><p class="form-message" id="contactMessage" aria-live="polite"></p></form>
+    </div></section>
+  </main>
+
+  <footer class="site-footer"><div class="section-wrap"><div class="footer-main"><div class="footer-brand"><a class="brand brand-footer" href="#home"><span class="brand-mark" aria-hidden="true">S</span><span>Sweets</span></a><p>A fictional sweet shop made for sharing a little joy and celebrating the moments that matter.</p><div class="social-links"><a href="#footer" aria-label="Instagram demo link">ig</a><a href="#footer" aria-label="Pinterest demo link">p</a><a href="#footer" aria-label="Facebook demo link">f</a></div></div><div class="footer-column"><h3>Explore</h3><a href="#home">Home</a><a href="#bestsellers">All Sweets</a><a href="#categories">Our Collections</a><a href="#gifts">Gift Boxes</a></div><div class="footer-column"><h3>Sweet categories</h3><a href="#categories">Traditional Sweets</a><a href="#categories">Dry Fruit Sweets</a><a href="#categories">Bengali Sweets</a><a href="#new-arrivals">New Arrivals</a></div><div class="footer-column"><h3>Here to help</h3><a href="#contact">Contact Us</a><a href="#faq-section">FAQs</a><span>+91 99999 00000</span><a href="mailto:hello@sweets.example">hello@sweets.example</a></div><div class="footer-column footer-address"><h3>Find our (demo) shop</h3><span>Plot 00, Demo Sweet Avenue,<br>Hyderabad, India.</span><span class="demo-location">Fictional portfolio experience</span></div></div><div class="footer-bottom" id="footer"><span>© 2026 Sweets. All Rights Reserved.</span><span>Fictional demo store · No real orders or payments</span><a href="#home">Back to top ↑</a></div></div></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true"><div class="drawer-header"><div><p class="eyebrow">Your sweet picks</p><h2>Your cart <span id="drawerCartCount">(0)</span></h2></div><button class="icon-button drawer-close" data-close-drawer aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-empty" id="cartEmpty"><span>♡</span><h3>Your cart is waiting</h3><p>Find something lovely to add.</p><button class="text-link" data-close-drawer>Continue exploring →</button></div><div class="cart-footer" id="cartFooter"><div class="cart-subtotal"><span>Demo subtotal</span><b id="cartTotal">₹0</b></div><p>Illustrative pricing · Demo checkout only</p><button class="button checkout-button" id="checkoutButton">Continue to demo checkout <span>→</span></button></div></aside>
+
+  <div class="modal-layer" id="quickViewLayer" aria-hidden="true"><section class="modal quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle"><button class="icon-button modal-close" data-close-modal aria-label="Close quick view">×</button><div id="quickViewContent"></div></section></div>
+  <div class="modal-layer" id="checkoutLayer" aria-hidden="true"><section class="modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><button class="icon-button modal-close" data-close-modal aria-label="Close checkout">×</button><div id="checkoutContent"><p class="eyebrow">A demo experience</p><h2 id="checkoutTitle">Demo checkout</h2><p class="checkout-intro">No payment is collected and no real order is placed.</p><form id="checkoutForm"><label>Customer name<input name="name" autocomplete="name" required></label><div class="form-row"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label></div><label>Delivery address<textarea name="address" rows="3" autocomplete="street-address" required></textarea></label><div class="checkout-summary"><span>Demo order summary</span><b id="checkoutTotal">₹0</b><small id="checkoutLines"></small></div><button class="button checkout-submit" type="submit">Place demo order <span>→</span></button></form></div></section></div>
+  <button class="whatsapp-float" id="whatsappButton" type="button" aria-label="WhatsApp chat — demo only" title="WhatsApp chat (demo only)">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.04 3.2a12.55 12.55 0 0 0-10.7 19.1L3.66 28.8l6.65-1.74a12.55 12.55 0 1 0 5.73-23.86Zm0 22.83a10.23 10.23 0 0 1-5.22-1.43l-.38-.23-3.94 1.03 1.05-3.84-.25-.4a10.24 10.24 0 1 1 8.74 4.87Zm5.62-7.67c-.31-.16-1.84-.91-2.13-1.01-.29-.11-.5-.16-.71.16-.21.31-.82 1.01-1.01 1.22-.18.21-.37.24-.68.08-.31-.16-1.32-.49-2.52-1.56-.93-.83-1.56-1.85-1.74-2.16-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.11-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.32-.26-.61-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.03 1.28 3.24c.16.21 2.22 3.39 5.37 4.75.75.32 1.33.51 1.78.65.75.24 1.43.2 1.97.12.6-.09 1.84-.75 2.1-1.48.26-.73.26-1.35.18-1.48-.08-.13-.29-.21-.6-.37Z"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
